@@ -28,3 +28,10 @@ These files are large or machine-specific, so they are not uploaded to GitHub (s
 ## Screenshots
 ![SERA dashboard](frontend/dashboard.png)
 ![SERA Markets](frontend/market.png)
+## Screenshots
+
+| Dashboard | SERA Markets |
+|---|---|
+| ![SERA dashboard](frontend/dashboard.png) | ![SERA Markets](frontend/market.png) |
+
+---
