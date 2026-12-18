@@ -1,0 +1,206 @@
+<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SERA AI | Markets</title><link rel="icon" href="/sera_logo_new.png">
+<style>
+:root{color-scheme:dark;--bg:#080b18;--panel:rgba(18,25,46,.86);--panel2:#111a30;--line:rgba(148,163,184,.17);--txt:#edf2ff;--muted:#8d9ab6;--cyan:#20d8e8;--violet:#8d68ff;--pink:#ec55d9;--green:#45dfaa;--red:#ff6b81;--amber:#ffc15e;--shadow:0 24px 70px #0007}
+[data-theme="light"]{color-scheme:light;--bg:#f3f6fc;--panel:rgba(255,255,255,.9);--panel2:#fff;--line:rgba(43,61,94,.13);--txt:#17213a;--muted:#65728d;--green:#0f9f6e;--red:#d63a55;--amber:#b7791f;--shadow:0 20px 55px #26385b18}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 50% 0%,#28205a55,transparent 40%),var(--bg);color:var(--txt);font:13px/1.5 Inter,"Segoe UI",sans-serif}
+button,input,select{font:inherit;color:var(--txt)}
+.shell{max-width:1600px;margin:auto;padding:14px 22px 30px}
+.top{display:flex;align-items:center;gap:14px;border-bottom:1px solid var(--line);padding-bottom:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--txt)}.brand img{width:42px;height:42px;filter:drop-shadow(0 0 12px #8c55ff55)}
+.brand h1{font-size:16px;letter-spacing:2.5px;margin:0;font-weight:800}.brand p{font-size:11px;color:var(--muted);margin:0}
+.search{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}
+.search input{width:230px;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:9px 12px}
+select{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.btn{border:1px solid var(--line);background:var(--panel2);border-radius:12px;padding:8px 14px;cursor:pointer}
+.btn.main{border:0;color:#fff;background:linear-gradient(135deg,#24c6d8,#765cff 70%,#d64ed8);font-weight:600}
+.btn:disabled{opacity:.5;cursor:wait}
+.pill{border:1px solid var(--line);background:var(--panel);border-radius:99px;padding:6px 11px;color:var(--muted);font-size:11px;white-space:nowrap}
+.pill.open{color:var(--green)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:14px 0}
+.idx{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.idx small{color:var(--muted);font-size:10px;letter-spacing:1px;text-transform:uppercase}.idx b{display:block;font-size:17px}
+.up{color:var(--green)}.down{color:var(--red)}.warn{color:var(--amber)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);padding:14px 16px;min-width:0}
+.panel h2{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;margin:0 0 10px;display:flex;justify-content:space-between;gap:8px}
+.panel h2 span{color:var(--muted);letter-spacing:0;text-transform:none;font-weight:400}
+.col{display:flex;flex-direction:column;gap:14px;min-width:0}
+canvas{width:100%;display:block}
+.kv{display:grid;grid-template-columns:1fr auto;gap:3px 10px;font-size:12px}.kv span{color:var(--muted)}.kv b{text-align:right;font-weight:600}
+.bars{display:flex;height:26px;border-radius:9px;overflow:hidden;margin:8px 0}.bars div{display:grid;place-items:center;font-size:11px;font-weight:700;color:#fff;min-width:0}
+.ev{margin:0;padding:0;list-style:none}.ev li{padding:5px 0;border-bottom:1px solid var(--line);font-size:12px;display:flex;gap:8px}.ev li i{font-style:normal;width:16px;flex:none;text-align:center}
+.tag{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:1px;width:72px;flex:none}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}th{color:var(--muted);font-weight:500;font-size:11px}
+.row3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+.row2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:14px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:7px}.form label{font-size:11px;color:var(--muted);display:flex;flex-direction:column;gap:3px}
+.form input,.form select{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 8px;width:100%}
+.note{font-size:11px;color:var(--muted);margin-top:8px}
+.badge{display:inline-block;border-radius:8px;padding:2px 8px;font-size:11px;font-weight:700}
+.badge.paper{background:#ffc15e22;color:var(--amber);border:1px solid #ffc15e55}
+.msg{min-height:18px;font-size:12px;margin-top:6px}
+.tip{position:fixed;pointer-events:none;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:6px 9px;font-size:11px;z-index:9;box-shadow:var(--shadow)}
+.empty{color:var(--muted);text-align:center;padding:30px 10px}
+.modal{position:fixed;inset:0;background:#0009;display:grid;place-items:center;z-index:20}.modal .panel{width:min(460px,92vw)}
+@media(max-width:1150px){.grid{grid-template-columns:1fr}.row3{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.row3,.row2{grid-template-columns:1fr}.search input{width:150px}}
+</style></head><body>
+<div class="shell">
+<header class="top">
+ <a class="brand" href="/" title="Back to the SERA dashboard"><img src="/sera_logo_new.png" alt=""><div><h1>SERA MARKETS</h1><p>← back to the assistant dashboard</p></div></a>
+ <span class="pill" id="sess">Market status…</span>
+ <form class="search" id="form">
+  <input id="q" placeholder="Reliance, TCS, NIFTY 50, USD INR…" autocomplete="off" aria-label="Instrument">
+  <select id="tf" aria-label="Timeframe"><option value="1m">1 min</option><option value="3m">3 min</option><option value="5m">5 min</option><option value="15m">15 min</option><option value="30m">30 min</option><option value="1h">1 hour</option><option value="4h">4 hours</option><option value="1d" selected>Daily</option><option value="1w">Weekly</option></select>
+  <button class="btn main" id="go">Analyse</button>
+ </form>
+</header>
+<div class="strip" id="strip"><div class="idx"><small>Loading indices…</small></div></div>
+<div class="grid">
+ <div class="col">
+  <section class="panel"><h2 id="chartTitle">Chart <span id="chartSub">Say “Sera, analyse Reliance” or type a name above</span></h2>
+   <canvas id="chart" height="430"></canvas><div class="note" id="chartNote"></div></section>
+  <div class="row2" style="margin-top:0">
+   <section class="panel"><h2>Evidence <span id="trend"></span></h2><ul class="ev" id="ev"><li class="empty">No analysis yet</li></ul></section>
+   <section class="panel"><h2>Patterns and levels</h2><div id="levels" class="empty">—</div></section>
+  </div>
+ </div>
+ <div class="col">
+  <section class="panel"><h2>Price <span id="qsrc"></span></h2><div class="kv" id="quote"><span>No instrument</span><b>—</b></div></section>
+  <section class="panel"><h2>Next-candle prediction <span id="ptf"></span></h2><div id="pred" class="empty">—</div></section>
+  <section class="panel"><h2>Trading setup</h2><div id="setup" class="empty">—</div></section>
+ </div>
+</div>
+<div class="row3">
+ <section class="panel"><h2>Paper trading <span class="badge paper">SIMULATION · NO REAL MONEY</span></h2><div id="acct" class="empty">—</div>
+  <div class="form" style="margin-top:10px">
+   <label>Side<select id="oSide"><option value="buy">Buy</option><option value="sell">Sell</option></select></label>
+   <label>Quantity<input id="oQty" type="number" min="1" step="1"></label>
+   <label>Stop loss<input id="oStop" type="number" step="0.05"></label>
+   <label>Target<input id="oTgt" type="number" step="0.05"></label>
+  </div>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn" id="fill">Use setup</button><button class="btn main" id="order">Place paper order…</button></div>
+  <div class="msg" id="oMsg"></div></section>
+ <section class="panel"><h2>Risk limits <span>apply to every paper order</span></h2><div class="form" id="riskForm"></div>
+  <div style="display:flex;gap:8px;margin-top:8px"><button class="btn main" id="saveRisk">Save limits</button><button class="btn" id="kill">Kill switch</button></div><div class="msg" id="rMsg"></div>
+  <div class="note">Live broker trading is not enabled in this version. Every order here is simulated.</div></section>
+ <section class="panel"><h2>Backtest</h2>
+  <div class="form"><label>Strategy<select id="bStrat"><option value="ma_cross">EMA 9/20 crossover</option><option value="rsi">RSI 30/70</option><option value="macd">MACD cross</option><option value="bollinger">Bollinger reversal</option><option value="breakout">20-candle breakout</option><option value="candles">Candlestick + trend</option><option value="combined">Combined + model (walk-forward)</option></select></label>
+  <label>&nbsp;<button class="btn main" id="bRun">Run on current chart</button></label></div><div id="bt" class="note">Results show past behaviour only.</div></section>
+</div>
+<div class="row3">
+ <section class="panel"><h2>Market breadth and movers <span id="brSrc"></span></h2><div id="movers" class="empty">—</div></section>
+ <section class="panel"><h2>Sectors</h2><div id="sectors" class="empty">—</div></section>
+ <section class="panel"><h2>Company facts and news <span>verified source data</span></h2><div id="facts" class="empty">—</div></section>
+</div>
+<p class="note" id="disc">For information and education only. SERA is not a SEBI-registered investment adviser or research analyst. Predictions are probabilities from past data and can be wrong. Forex: Indian residents may trade currency derivatives only on recognised exchanges or RBI-authorised platforms.</p>
+</div>
+<div class="tip" id="tip" hidden></div>
+<div class="modal" id="confirm" hidden><div class="panel"><h2>Confirm paper order <span class="badge paper">SIMULATION</span></h2><div id="cBody" class="kv"></div>
+ <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px"><button class="btn" id="cNo">Cancel</button><button class="btn main" id="cYes">Place paper order</button></div></div></div>
+<script>
+const $=id=>document.getElementById(id);const T=localStorage.getItem("sera-theme")||"dark";document.documentElement.dataset.theme=T;
+const esc=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const fmt=(x,d=2)=>x==null||isNaN(x)?"—":Number(x).toLocaleString("en-IN",{minimumFractionDigits:d,maximumFractionDigits:d});
+const pct=x=>x==null?"—":`<span class="${x>=0?"up":"down"}">${x>=0?"+":""}${fmt(x)}%</span>`;
+let current=null,version=0,last=null;
+async function api(url,opt){const r=await fetch(url,opt);let d={};try{d=await r.json()}catch(e){}if(!r.ok)throw new Error(d.message||("Error "+r.status));return d}
+const post=(u,b)=>api(u,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(b)});
+async function analyse(q,tf){if(!q)return;$("go").disabled=true;$("chartSub").textContent="Analysing… the first prediction for a chart can take up to a minute";
+ try{show(await api(`/api/market/analyse?q=${encodeURIComponent(q)}&tf=${tf}`))}catch(e){$("chartSub").innerHTML=`<span class="down">${esc(e.message)}</span>`}finally{$("go").disabled=false}}
+$("form").onsubmit=e=>{e.preventDefault();analyse($("q").value.trim(),$("tf").value)};
+function show(r){current=r;$("q").value=r.name;$("tf").value=r.timeframe;
+ $("chartTitle").firstChild.textContent=`${r.name} · ${r.exchange} `;$("chartSub").textContent=`${r.timeframe_name} candles · ${r.source} · ${r.quality}`;
+ $("chartNote").innerHTML=(r.notes||[]).map(esc).join("<br>");draw(r.chart);
+ const q=r.quote||{};$("qsrc").textContent=q.quality||"";
+ $("quote").innerHTML=q.error?`<span class="down">${esc(q.error)}</span><b></b>`:[["Name",esc(q.name)],["Symbol",esc(q.symbol)+" · "+esc(q.exchange)],["Latest price",fmt(q.price)],["Previous close",fmt(q.prev_close)],["Change",q.change==null?"—":`<span class="${q.change>=0?"up":"down"}">${q.change>=0?"+":""}${fmt(q.change)}</span>`],["Change %",pct(q.change_pct)],
+ ["Open",fmt(q.open)],["Day high",fmt(q.high)],["Day low",fmt(q.low)],["Volume",q.volume==null?"not provided":fmt(q.volume,0)],["VWAP",q.vwap==null?"—":fmt(q.vwap)],["Market cap",q.market_cap==null?"—":"₹"+fmt(q.market_cap/1e7,0)+" cr"],
+ ["Data",esc(q.quality)],["Source",esc(q.source)],["Updated",q.updated?new Date(q.updated).toLocaleString("en-IN"):"—"]].map(([k,v])=>`<span>${k}</span><b>${v}</b>`).join("");
+ $("trend").innerHTML=`trend <b class="${r.trend==="bullish"?"up":r.trend==="bearish"?"down":""}">${r.trend}</b>`;
+ const ic=s=>s>0.4?'<i class="up">▲</i>':s<-0.4?'<i class="down">▼</i>':'<i>•</i>';
+ $("ev").innerHTML=r.evidence.map(([g,t,s])=>`<li><span class="tag">${g}</span>${ic(s)}<span>${esc(t)}</span></li>`).join("");
+ const lv=a=>a.length?a.map(([p,n])=>`${fmt(p)} <small>(${n} touch${n>1?"es":""})</small>`).join("<br>"):"none found";
+ $("levels").className="";$("levels").innerHTML=`<div class="kv"><span>Support</span><b>${lv(r.support)}</b><span>Resistance</span><b>${lv(r.resistance)}</b></div>`+
+  (r.patterns.length?`<table style="margin-top:8px"><tr><th>Pattern</th><th>When</th><th>Meaning</th></tr>${r.patterns.map(p=>`<tr><td class="${p.bias>0?"up":p.bias<0?"down":""}">${esc(p.pattern)}</td><td>${p.candles_ago?p.candles_ago+" ago":"last"}</td><td>${esc(p.meaning)}</td></tr>`).join("")}</table>`:'<p class="note">No candlestick pattern on the last three candles.</p>')+
+  `<p class="note">Patterns are evidence, not signals. Read them with the trend, volume and levels.</p>`;
+ pred(r.prediction,r.timeframe_name);setup(r.setup);details(r.name);
+}
+function pred(p,tf){$("ptf").textContent=tf||"";const el=$("pred");el.className="";if(!p||p.status==="unavailable"){el.innerHTML=`<p class="note">${esc(p?p.message:"Not requested")}</p>`;return}
+ const t=p.test,b=p.baseline_test,dim=p.status!=="ok";
+ el.innerHTML=`<b class="${p.status==="ok"?(p.direction==="bullish"?"up":"down"):"warn"}">${esc(p.message)}</b>
+ <div class="bars" style="opacity:${dim?.45:1}"><div style="width:${p.bullish*100}%;background:#14b88a">${Math.round(p.bullish*100)}%</div><div style="width:${p.neutral*100}%;background:#6b7795">${Math.round(p.neutral*100)}%</div><div style="width:${p.bearish*100}%;background:#e2506a">${Math.round(p.bearish*100)}%</div></div>
+ <div class="note" style="margin-top:0">bullish · neutral · bearish${dim?" — shown for transparency, not as a direction":""}</div>
+ <div class="kv" style="margin-top:8px"><span>Model</span><b>${esc(p.model)}</b><span>Confidence</span><b>${esc(p.confidence)}</b><span>Based on candle</span><b>${new Date(p.based_on_candle).toLocaleString("en-IN")}</b>
+ <span>Unseen test candles</span><b>${t.samples}</b><span>Test accuracy</span><b>${fmt(t.accuracy*100,1)}% <small>(baseline ${fmt(b.accuracy*100,1)}%)</small></b>
+ <span>Decided-direction accuracy</span><b>${t.decided_direction_accuracy==null?"—":fmt(t.decided_direction_accuracy*100,1)+"% of "+t.decided_count}</b>
+ <span>Log loss / Brier</span><b>${fmt(t.log_loss,3)} / ${fmt(t.brier,3)} <small>(base ${fmt(b.log_loss,3)} / ${fmt(b.brier,3)})</small></b><span>ROC-AUC</span><b>${t.roc_auc==null?"—":fmt(t.roc_auc,3)}</b><span>Macro F1</span><b>${fmt(t.macro_f1,3)}</b>
+ <span>Test period</span><b>${esc(p.test_period[0].slice(0,16))} → ${esc(p.test_period[1].slice(0,16))}</b><span>Trained</span><b>${esc(p.model_trained)}</b></div>
+ <table style="margin-top:8px"><tr><th>Actual ↓ / predicted →</th><th>bear</th><th>neutral</th><th>bull</th></tr>${t.confusion.map((row,i)=>`<tr><td>${["bearish","neutral","bullish"][i]}</td>${row.map(x=>`<td>${x}</td>`).join("")}</tr>`).join("")}</table>
+ <p class="note">Walk-forward model choice: ${Object.entries(p.validation).map(([k,v])=>esc(k)+" "+fmt(v,3)).join(" · ")} (log loss, lower is better). A probability is not a certainty.</p>`}
+function setup(s){const el=$("setup");el.className="";if(!s){el.innerHTML="—";return}
+ if(s.kind==="No trade"){el.innerHTML=`<b class="warn">No trade</b><p class="note">${esc(s.why)}</p>`;return}
+ el.innerHTML=`<b class="${s.direction==="bullish"?"up":"down"}">${esc(s.kind)}</b><div class="kv" style="margin-top:6px"><span>Entry zone</span><b>${fmt(s.entry_zone[0])} – ${fmt(s.entry_zone[1])}</b><span>Stop loss</span><b>${fmt(s.stop)}</b><span>Target 1 / 2</span><b>${fmt(s.target1)} / ${fmt(s.target2)}</b>
+ <span>Reward : risk</span><b>${s.reward_risk}</b><span>Position size</span><b>${s.quantity}</b><span>Planned max loss</span><b>₹${fmt(s.max_loss,0)}</b><span>Est. charges</span><b>₹${fmt(s.est_charges,0)}</b><span>Confidence</span><b class="${s.confidence.startsWith("supported")?"up":"warn"}" style="text-align:right">${esc(s.confidence)}</b></div>
+ <p class="note">${esc(s.invalidation)} ${esc(s.why)}<br>${(s.notes||[]).map(esc).join("<br>")}</p>`}
+async function details(name){const el=$("facts");el.className="";el.innerHTML='<p class="note">Loading…</p>';
+ try{const d=await api(`/api/market/details?q=${encodeURIComponent(name)}`);const f=d.fundamentals;
+  el.innerHTML=(f.available?`<div class="kv">${f.figures.map(([k,v])=>`<span>${esc(k)}</span><b>${esc(v)}</b>`).join("")}</div><p class="note">${esc(f.source)}. Not available: ${f.missing.map(esc).join(", ")}.</p>`:`<p class="note">${esc(f.reason)}</p>`)+
+  (d.forex_events?`<p class="note">${esc(d.forex_events)}</p>`:"")+(d.news.length?`<table><tr><th>Headline</th><th>Source · date</th></tr>${d.news.map(n=>`<tr><td>${esc(n.title)}</td><td>${esc(n.publisher)}<br><small>${esc(String(n.published).slice(0,16))}</small></td></tr>`).join("")}</table><p class="note">Headlines come from the news provider and are not checked by SERA.</p>`:'<p class="note">No recent news from the provider.</p>')}
+ catch(e){el.innerHTML=`<p class="note">${esc(e.message)}</p>`}}
+// ---------------- chart
+let geo=null;function draw(rows){const cv=$("chart"),dpr=devicePixelRatio||1,W=cv.clientWidth,H=430;cv.width=W*dpr;cv.height=H*dpr;const g=cv.getContext("2d");g.scale(dpr,dpr);g.clearRect(0,0,W,H);
+ if(!rows||!rows.length){geo=null;return}const st=getComputedStyle(document.documentElement),txt=st.getPropertyValue("--muted"),line=st.getPropertyValue("--line");
+ const padR=62,top=10,mainH=270,volTop=290,volH=50,rsiTop=352,rsiH=66,n=rows.length,cw=(W-padR-8)/n;
+ const lo=Math.min(...rows.map(r=>Math.min(r[3],r[9]??r[3]))),hi=Math.max(...rows.map(r=>Math.max(r[2],r[8]??r[2]))),y=v=>top+(hi-v)/(hi-lo||1)*mainH;
+ g.font="11px Segoe UI";g.fillStyle=txt;g.strokeStyle=line;g.lineWidth=1;
+ for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,yy=y(v);g.beginPath();g.moveTo(0,yy);g.lineTo(W-padR,yy);g.stroke();g.fillText(fmt(v),W-padR+5,yy+4)}
+ const xs=i=>8+i*cw+cw/2;const ln=(idx,col)=>{g.strokeStyle=col;g.lineWidth=1.4;g.beginPath();let on=false;rows.forEach((r,i)=>{if(r[idx]==null){on=false;return}on?g.lineTo(xs(i),y(r[idx])):g.moveTo(xs(i),y(r[idx]));on=true});g.stroke()};
+ g.setLineDash([3,3]);ln(8,"#8d9ab688");ln(9,"#8d9ab688");g.setLineDash([]);ln(6,"#20d8e8");ln(7,"#8d68ff");
+ const vmax=Math.max(...rows.map(r=>r[5]))||0;
+ rows.forEach((r,i)=>{const up=r[4]>=r[1],c=up?"#14b88a":"#e2506a",x=xs(i);g.strokeStyle=c;g.fillStyle=c;g.beginPath();g.moveTo(x,y(r[2]));g.lineTo(x,y(r[3]));g.stroke();
+  const b=Math.max(1,cw*.62),yt=y(Math.max(r[1],r[4])),yb=y(Math.min(r[1],r[4]));g.fillRect(x-b/2,yt,b,Math.max(1,yb-yt));
+  if(vmax){const h=r[5]/vmax*volH;g.globalAlpha=.55;g.fillRect(x-b/2,volTop+volH-h,b,h);g.globalAlpha=1}});
+ g.fillStyle=txt;g.fillText(vmax?"Volume":"Volume: not provided for this instrument",8,volTop+10);
+ g.strokeStyle=line;[30,50,70].forEach(v=>{const yy=rsiTop+(100-v)/100*rsiH;g.beginPath();g.moveTo(0,yy);g.lineTo(W-padR,yy);g.stroke();g.fillStyle=txt;g.fillText(v,W-padR+5,yy+4)});
+ g.strokeStyle="#ec55d9";g.lineWidth=1.3;g.beginPath();let on=false;rows.forEach((r,i)=>{if(r[10]==null){on=false;return}const yy=rsiTop+(100-r[10])/100*rsiH;on?g.lineTo(xs(i),yy):g.moveTo(xs(i),yy);on=true});g.stroke();g.fillStyle=txt;g.fillText("RSI 14",8,rsiTop+10);
+ g.fillText("— EMA 20",8,top+12);g.fillStyle="#8d68ff";g.fillText("— EMA 50",70,top+12);g.fillStyle=txt;g.fillText("··· Bollinger",135,top+12);
+ geo={rows,cw,W,padR}}
+$("chart").addEventListener("mousemove",e=>{if(!geo)return;const r=$("chart").getBoundingClientRect(),i=Math.floor((e.clientX-r.left-8)/geo.cw),row=geo.rows[i],tip=$("tip");if(!row){tip.hidden=true;return}
+ tip.hidden=false;tip.style.left=(e.clientX+14)+"px";tip.style.top=(e.clientY+10)+"px";tip.innerHTML=`${new Date(row[0]).toLocaleString("en-IN")}<br>O ${fmt(row[1])} H ${fmt(row[2])} L ${fmt(row[3])} C ${fmt(row[4])}<br>Vol ${row[5]?fmt(row[5],0):"—"} · RSI ${row[10]??"—"}`});
+$("chart").addEventListener("mouseleave",()=>$("tip").hidden=true);addEventListener("resize",()=>current&&draw(current.chart));
+// ---------------- overview
+async function overview(){try{const o=await api("/api/market/overview");$("strip").innerHTML=o.indices.map(i=>`<div class="idx"><small>${esc(i.name)}</small><b>${fmt(i.price)}</b>${pct(i.change_pct)} <small>${esc(i.quality||"")}</small></div>`).join("")||'<div class="idx"><small>No index data</small></div>';
+ $("sectors").className="";$("sectors").innerHTML=o.sectors.length?`<table>${o.sectors.sort((a,b)=>b.change_pct-a.change_pct).map(s=>`<tr><td>${esc(s.name)}</td><td>${fmt(s.price)}</td><td>${pct(s.change_pct)}</td></tr>`).join("")}</table>`:'<p class="note">No sector data.</p>';
+ $("brSrc").textContent=o.source||"";const m=$("movers");m.className="";
+ m.innerHTML=o.breadth?`<p><b class="up">${o.breadth.advancing} advancing</b> · <b class="down">${o.breadth.declining} declining</b> of ${o.breadth.of}</p>${[["Top gainers",o.gainers],["Top losers",o.losers],["Most active (value)",o.most_active]].map(([h,l])=>`<table><tr><th>${h}</th><th></th><th></th></tr>${l.map(x=>`<tr><td>${esc(x.symbol)}</td><td>${fmt(x.price)}</td><td>${h.startsWith("Most")?"₹"+fmt(x.value_cr,0)+" cr":pct(x.change_pct)}</td></tr>`).join("")}</table>`).join("")}<p class="note">${esc(o.breadth.note)}</p>`:'<p class="note">Movers are not available.</p>';
+ if(o.errors&&o.errors.length)m.innerHTML+=`<p class="note">Not available: ${o.errors.map(esc).join("; ")}</p>`}catch(e){$("strip").innerHTML=`<div class="idx"><small class="down">${esc(e.message)}</small></div>`}}
+async function session(){try{const s=await api("/api/market/session");$("sess").textContent=s.message;$("sess").className="pill"+(s.open?" open":"")}catch(e){}}
+// ---------------- paper and risk
+async function account(){const el=$("acct");try{const a=await api("/api/market/paper");el.className="";
+ el.innerHTML=`<div class="kv"><span>Balance</span><b>₹${fmt(a.balance)}</b><span>Realised P&L</span><b class="${a.realised>=0?"up":"down"}">₹${fmt(a.realised)}</b><span>Unrealised P&L</span><b class="${a.unrealised>=0?"up":"down"}">₹${fmt(a.unrealised)}</b>
+ <span>Closed trades</span><b>${a.trades}</b><span>Win rate</span><b>${a.win_rate==null?"—":a.win_rate+"%"}</b><span>Max drawdown</span><b>${a.max_drawdown_pct}%</b><span>Profit factor</span><b>${a.profit_factor??"—"}</b></div>
+ ${a.open.length?`<table style="margin-top:8px"><tr><th>Open</th><th>Qty</th><th>Entry</th><th>Stop / target</th><th>P&L</th><th></th></tr>${a.open.map(p=>`<tr><td>${p.side} ${esc(p.symbol.replace(".NS",""))}</td><td>${p.qty}</td><td>${fmt(p.entry)}</td><td>${fmt(p.stop)} / ${fmt(p.target)}</td><td class="${(p.unrealised||0)>=0?"up":"down"}">${p.unrealised==null?"—":fmt(p.unrealised)}</td><td><button class="btn" data-close="${p.id}">Close</button></td></tr>`).join("")}</table>`:'<p class="note">No open paper positions.</p>'}
+ ${a.closed.length?`<table><tr><th>Closed</th><th>Exit</th><th>Reason</th><th>P&L</th></tr>${a.closed.slice(-6).reverse().map(p=>`<tr><td>${p.side} ${p.qty} ${esc(p.symbol.replace(".NS",""))}</td><td>${fmt(p.exit)}</td><td>${esc(p.reason)}</td><td class="${p.pnl>=0?"up":"down"}">${fmt(p.pnl)}</td></tr>`).join("")}</table>`:""}`;
+ el.querySelectorAll("[data-close]").forEach(b=>b.onclick=async()=>{if(!confirm("Close this paper position at the latest price?"))return;try{const r=await post("/api/market/paper/close",{id:+b.dataset.close});$("oMsg").textContent="Closed. Simulated P&L ₹"+fmt(r.pnl)}catch(e){$("oMsg").textContent=e.message}account()});
+ riskForm(a.risk)}catch(e){el.innerHTML=`<p class="note">${esc(e.message)}</p>`}}
+const RL={capital:"Capital (₹)",risk_per_trade_pct:"Risk per trade %",max_daily_loss_pct:"Max daily loss %",max_open_positions:"Max open positions",max_exposure_pct:"Max exposure %",min_reward_risk:"Min reward : risk",max_trades_per_day:"Max trades per day",duplicate_minutes:"Duplicate block (min)",slippage_pct:"Slippage %"};
+let risk={};function riskForm(r){risk=r;if(document.activeElement&&$("riskForm").contains(document.activeElement))return;$("riskForm").innerHTML=Object.entries(RL).map(([k,l])=>`<label>${l}<input data-k="${k}" type="number" step="any" min="0" value="${r[k]}"></label>`).join("")+`<label>Market hours only<select data-k="market_hours_only"><option value="1" ${r.market_hours_only?"selected":""}>Yes</option><option value="0" ${r.market_hours_only?"":"selected"}>No</option></select></label>`;
+ $("kill").textContent=r.kill_switch?"Kill switch: ON (click to release)":"Kill switch: off";$("kill").className="btn"+(r.kill_switch?" main":"")}
+$("saveRisk").onclick=async()=>{const b={};$("riskForm").querySelectorAll("[data-k]").forEach(i=>b[i.dataset.k]=i.dataset.k==="market_hours_only"?i.value==="1":+i.value);try{riskForm(await post("/api/market/risk",b));$("rMsg").textContent="Saved."}catch(e){$("rMsg").textContent=e.message}};
+$("kill").onclick=async()=>{try{riskForm(await post("/api/market/risk",{kill_switch:!risk.kill_switch}));$("rMsg").textContent=risk.kill_switch?"No new paper orders until you release it.":"Paper orders allowed again."}catch(e){$("rMsg").textContent=e.message}};
+$("fill").onclick=()=>{const s=current&&current.setup;if(!s||s.kind==="No trade"){$("oMsg").textContent="There is no setup to use.";return}$("oSide").value=s.direction==="bullish"?"buy":"sell";$("oQty").value=s.quantity;$("oStop").value=s.stop;$("oTgt").value=s.target1};
+let pending=null;$("order").onclick=()=>{if(!current){$("oMsg").textContent="Analyse an instrument first.";return}const o={q:current.symbol==="NSEI"?current.name:current.name,side:$("oSide").value,qty:+$("oQty").value,stop:+$("oStop").value,target:+$("oTgt").value||null,price_seen:current.price};
+ const loss=Math.abs(o.price_seen-o.stop)*o.qty;pending=JSON.stringify(o);
+ $("cBody").innerHTML=[["Mode","<b class='warn'>PAPER — simulated, no real order</b>"],["Instrument",esc(current.name)+" · "+esc(current.exchange)],["Side",o.side],["Order type","market (simulated fill + slippage)"],["Quantity",o.qty],["Price seen",fmt(o.price_seen)+" ("+esc(current.quality)+")"],["Stop loss",fmt(o.stop)],["Target",fmt(o.target)],["Planned max loss","₹"+fmt(loss,0)+" — a real loss can be larger if price gaps"]].map(([k,v])=>`<span>${k}</span><b>${v}</b>`).join("");$("confirm").hidden=false};
+$("cNo").onclick=()=>{pending=null;$("confirm").hidden=true;$("oMsg").textContent="Cancelled. Nothing was placed."};
+$("cYes").onclick=async()=>{const o=JSON.parse(pending);$("confirm").hidden=true;try{const r=await post("/api/market/paper/order",o);$("oMsg").innerHTML=`Paper trade #${r.trade} opened. <b class="warn">No real order was sent.</b>`}catch(e){$("oMsg").innerHTML=`<span class="down">${esc(e.message)}</span>`}pending=null;account()};
+$("bRun").onclick=async()=>{if(!current){$("bt").textContent="Analyse an instrument first.";return}$("bt").textContent="Running…";try{const r=await post("/api/market/backtest",{q:current.name,tf:current.timeframe,strategy:$("bStrat").value});
+ const row=(n,s)=>s.trades?`<tr><td>${n}</td><td>${s.trades}</td><td>${s.win_rate}%</td><td class="${s.net_pnl>=0?"up":"down"}">₹${fmt(s.net_pnl,0)}</td><td>${s.max_drawdown_pct}%</td><td>${s.profit_factor??"—"}</td></tr>`:`<tr><td>${n}</td><td colspan="5">no trades</td></tr>`;
+ $("bt").innerHTML=`<b>${esc(r.strategy)}</b> · ${esc(r.instrument)}<table><tr><th></th><th>Trades</th><th>Win</th><th>Net</th><th>Max DD</th><th>PF</th></tr>${row("All",r.all)}${row("Older 70%",r.in_sample)}${row("Newest 30% (out of sample)",r.out_of_sample)}</table><p>${esc(r.assumptions)}</p><p class="warn">${esc(r.warning)}</p>`}catch(e){$("bt").textContent=e.message}};
+// ---------------- voice updates from SERA
+async function poll(){try{const v=await api("/api/market/view?since="+version);if(v.web)return;if(v.version!==version){version=v.version;if(v.kind==="analysis"&&v.data)show(v.data);if(v.kind==="compare"&&v.data)show(v.data.b);if(v.kind==="paper"||v.kind==="order")account();if(v.kind==="overview")overview()}}catch(e){}setTimeout(poll,1500)}
+session();overview();account();poll();setInterval(session,60000);setInterval(overview,120000);setInterval(account,30000);
+const start=new URLSearchParams(location.search).get("q");if(start)analyse(start,new URLSearchParams(location.search).get("tf")||"1d");
+</script></body></html>

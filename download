@@ -1,0 +1,28 @@
+# Secrets: never upload
+.env
+*.env
+.env.txt
+credentials.json
+token.json
+
+# Personal data and logs
+sera_memory.json
+sera_conversation.json
+sera_*contacts.json
+sera_settings.json
+sera_chrome_profile/
+sera_market_data/
+.desktop_data/
+*.log
+*.csv
+!dataset/*.csv
+
+# Large models and data (see models/README.md and dataset/README.md)
+models/vosk-model-*/
+models/market/
+dataset/**/*.wav
+
+# Python and build output
+__pycache__/
+*.pyc
+backend/build/

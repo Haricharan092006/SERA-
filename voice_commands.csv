@@ -1,0 +1,23 @@
+id,language,spoken_command,expected_english,expected_action,module,market_check
+1,English,analyse reliance,analyse reliance,full analysis of Reliance,sera_market,full
+2,English,predict the next candle of bank nifty,predict the next candle of bank nifty,next-candle prediction for Bank Nifty,sera_market,predict
+3,English,show today's nifty trend,show today's nifty trend,trend of NIFTY 50 (daily),sera_market,trend
+4,English,is infosys bullish or bearish,is infosys bullish or bearish,trend of Infosys,sera_market,trend
+5,English,identify support and resistance for hdfc bank,identify support and resistance for hdfc bank,support and resistance of HDFC Bank,sera_market,levels
+6,English,show my portfolio,show my portfolio,paper-trading portfolio,sera_market,portfolio
+7,Telugu,"Sera, Reliance స్టాక్‌ను విశ్లేషించు",analyse reliance,full analysis of Reliance,sera_market,full
+8,Telugu,"Sera, NIFTY ట్రెండ్ ఎలా ఉంది?",show the nifty trend,trend of NIFTY 50,sera_market,trend
+9,Telugu,"Sera, తదుపరి క్యాండిల్ పెరుగుతుందా తగ్గుతుందా అంచనా వేయి",predict the next candle,next-candle prediction (last instrument),sera_market,predict
+10,Kannada,"Sera, Reliance ಷೇರು ವಿಶ್ಲೇಷಿಸು",analyse reliance,full analysis of Reliance,sera_market,full
+11,Kannada,"Sera, NIFTY ಟ್ರೆಂಡ್ ಹೇಗಿದೆ?",show the nifty trend,trend of NIFTY 50,sera_market,trend
+12,Kannada,"Sera, ಮುಂದಿನ ಕ್ಯಾಂಡಲ್ ಏರಬಹುದೇ ಅಥವಾ ಇಳಿಯಬಹುದೇ ಎಂದು ಅಂದಾಜಿಸು",predict the next candle,next-candle prediction (last instrument),sera_market,predict
+13,Hindi,"Sera, Reliance शेयर का विश्लेषण करो",analyse reliance,full analysis of Reliance,sera_market,full
+14,Hindi,"Sera, NIFTY का ट्रेंड कैसा है?",show the nifty trend,trend of NIFTY 50,sera_market,trend
+15,Hindi,"Sera, अगली कैंडल ऊपर जाएगी या नीचे, इसका अनुमान लगाओ",predict the next candle,next-candle prediction (last instrument),sera_market,predict
+16,English,open a new tab,open a new tab,new Chrome tab,sera_chrome,
+17,English,switch to tab 2,switch to tab 2,Chrome tab 2,sera_chrome,
+18,English,scroll down,scroll down,scroll the page,sera_chrome,
+19,English,open youtube,open youtube,open YouTube in Chrome,sera_chrome,
+20,English,calculate 25 into 4,calculate 25 into 4,Windows Calculator: 25 × 4,sera_calculator,
+21,English,read my unread emails,read my unread emails,read unread Gmail messages,sera_gmail,
+22,English,send a whatsapp message to amma saying i will be late,send a whatsapp message to amma saying i will be late,WhatsApp message (asks for confirmation),sera_whatsapp_desktop,

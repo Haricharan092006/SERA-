@@ -1,0 +1,176 @@
+SERA AI - MARKET UPGRADE (23) OF 18 DECEMBER 2026
+=================================================
+
+New: sera_market\ folder (stock market and forex analysis, prediction,
+paper trading), test_market.py, MARKET_GUIDE.md.
+Changed: sera_assistant.py, dashboard_server.py, sera_dashboard.html,
+sera_commands.py, requirements.txt, build_installer.ps1.
+New packages: python -m pip install yfinance pandas numpy scikit-learn
+Nothing real is ever bought or sold. Read MARKET_GUIDE.md.
+
+
+SERA AI - UPGRADE OF 17 DECEMBER 2026
+=====================================
+
+Only these six files changed. Keep every other file you have: .env,
+sera_stocks.py, sera_logo_new.png, credentials.json, token.json, the Vosk
+folder, sera_chrome_profile and the memory files.
+
+sera_assistant.py
+- "Open WhatsApp" works again: sera_whatsapp.py and sera_browser.py are connected.
+- "Open YouTube" no longer crashes (it used a variable that did not exist).
+- "Hey Siri", "Hey Sarah" and similar now wake Sera.
+- Faster: room noise is measured once a minute instead of before every sentence,
+  the pause at the end of a sentence is shorter, and the dashboard no longer blocks.
+- Calculator: finishes with "=" (Enter pressed the wrong button), uses Scientific
+  mode and degrees, and checks the number on the display.
+- "Unmute volume" no longer mutes.
+- Words such as "using" or "blog" are no longer taken for sin or log.
+- YouTube keys go only to Chrome, not into VS Code.
+- Opens and closes any installed application.
+- Closing Notepad, Chrome and VS Code no longer throws away unsaved work.
+- Only a clear yes sends a message, an email or starts a call.
+- Press Esc to stop Sera while she is speaking.
+- Sera returns to standby after 90 quiet seconds.
+
+sera_whatsapp.py
+- Finds a contact by first name. If two people match, she asks for the full name.
+- Checks the name at the top of the chat before typing and before sending.
+
+sera_browser.py
+- Only WhatsApp may use the microphone and camera, not every website.
+- Starts again when the Chrome window was closed by hand.
+
+sera_gmail.py
+- Asks you to sign in again when the login expired, instead of failing.
+
+dashboard_server.py and sera_dashboard.html
+- You can type commands in the conversation panel.
+- Button to turn the microphone off and on.
+- Wi-Fi no longer shows CONNECTED when it is disconnected.
+- Other websites cannot send commands to Sera.
+
+You can change the timings at the top of sera_assistant.py under "Easy settings".
+
+SECOND UPDATE, SAME DAY
+- The Groq key is found even when Windows saved the file as .env.txt or in
+  another format. A new key works without restarting Sera. If something is
+  wrong, the terminal says exactly what.
+- Contacts are found when the name was heard a little wrong (Meghna / Meghana).
+  Sera always says the full contact name before she sends.
+- "Send WhatsApp reply" works in the chat that is open, and says the contact.
+- If nothing was sent, Sera says so and gives the reason.
+- "Close WhatsApp" works. "Hey Jara" also wakes Sera.
+
+THIRD UPDATE: GMAIL
+- The folder sera_gmail replaces the file sera_gmail.py. Delete the old file.
+- Start with GMAIL_GUIDE.md. You need credentials.json from Google once.
+- In sera_assistant.py only the Gmail part changed: the import at the top,
+  handle_gmail_command, a small helper for the AI, and the place where Gmail is
+  asked (before WhatsApp and the calculator). An empty command no longer fails.
+- You must sign in again once, because the old token.json cannot label,
+  archive or delete.
+- test_gmail.py checks your real account. test_gmail_offline.py needs no account.
+
+FOURTH UPDATE: WRITING EMAILS, YES/NO AND LISTENING
+- SERA writes a complete email from a short request and asks for the tone first.
+  To send your own words unchanged, say "saying exactly ...".
+- "Subject: ... Message: ..." in one sentence is understood. Before, it was
+  taken as part of the address.
+- FIXED: "okay", "yeah send it", "go ahead and send it", "send the email" and
+  other natural answers did not send. Now every clear approval does.
+- FIXED: one missed answer lost the question, and the next "yes" went to the
+  general AI. Now the email waits for five minutes.
+- FIXED: "send it" read the whole email again instead of sending it.
+- Changes by voice, undo, and "try again" after a failed send.
+- Listening: a short "yes" is heard, pauses are allowed, unfinished sentences
+  such as "send an" are completed, and loud noise no longer makes her deaf.
+- The same better yes check is used for WhatsApp messages and calls.
+
+Changed files: sera_assistant.py, sera_gmail\gmail_voice.py, gmail_send.py,
+test_gmail_offline.py, GMAIL_GUIDE.md
+New files: sera_gmail\gmail_writer.py, gmail_session.py, test_email_writing.py,
+test_email_chat.py
+
+FIFTH UPDATE: SHORT ANSWERS BY VOICE
+- FIXED: a spoken "yes" was not heard at all. Answers now have their own
+  recording: the microphone stays open for 20 seconds, short and quiet words
+  count, and Google gets a second try in another English setting.
+- Press Y or N in the terminal, or type in the dashboard, to answer.
+- The terminal says why nothing was understood.
+- "Inviting him" without the rest: Sera asks what it is about.
+- test_voice.py tests only the microphone.
+
+SIXTH UPDATE: WHISPER FOR ANSWERS
+- The microphone recorded "yes" well, but the free Google service found no word
+  in it. Answers now go to Whisper on Groq first, with your existing key, and to
+  Google only as a backup. Turn it off with USE_WHISPER = False.
+- test_voice.py ignores the keyboard and stores the recordings in voice_test.
+
+SEVENTH UPDATE: START FROM THE DESKTOP
+- Start_Sera.bat and the desktop icon start everything. No VS Code, no terminal.
+- Dashboard: power button, "Speak now", quick answers, and a Setup box that
+  shows missing files.
+- Only one copy of Sera can run. Missing Google files are found in your older
+  Sera folder and copied after you agree.
+- sera_stocks.py (your own file, unchanged) is included again.
+- Your logo is included, with a transparent background and without the white
+  dots, and as desktop icon. The file you sent is sera_logo_original.png.
+
+EIGHTH UPDATE: WHATSAPP DESKTOP
+- New folder sera_whatsapp_desktop: Sera uses the visible WhatsApp app instead
+  of WhatsApp Web in Chrome. See WHATSAPP_GUIDE.md.
+- Why the old version was incomplete: messages went through a separate Chrome
+  window, only calls used the desktop app. Calls needed the exact contact name
+  and "clicked the button" was reported without looking at the call. Unread
+  messages, groups, files, voice messages and incoming calls were missing.
+- sera_assistant.py: one function now decides between Gmail and WhatsApp.
+- sera_whatsapp.py is unchanged and used only for "WhatsApp Web".
+- test_whatsapp.py checks everything on your computer.
+
+NINTH UPDATE: READING WHATSAPP
+- "WhatsApp does not answer": Sera now has four ways to read the WhatsApp
+  window and remembers the one that works on your computer.
+- whatsapp_report.txt shows the result of each way, without names or messages.
+
+TENTH UPDATE: FITTED TO YOUR WHATSAPP
+- Made from your whatsapp_report.txt. Fixed: a normal line in a chat was taken
+  for the login screen; the search box was lost after typing; chat names were
+  not separated from time and preview; every chat was seen twice.
+- Files: "Save as..." and the Windows dialog are handled.
+- Text in chats can no longer be mistaken for a call state or a button.
+
+ELEVENTH UPDATE: MESSAGES AND CALLS
+- Made from your second report. The words of messages are read from a deeper
+  layer of the window; three ways are tried.
+- The separate "Voice call" and "Video call" windows are understood: ringing,
+  connected, microphone, camera, end call.
+- Quoted text in a reply is no longer read as a new message, and in groups the
+  writer is known for every message.
+- test_whatsapp.py ends a call that it started, also when something fails.
+
+
+SERA AI AS A DESKTOP APPLICATION
+================================
+Read DESKTOP_GUIDE.md.
+- New: sera_desktop.py, sera_windows.py, sera_settings.py, requirements.txt,
+  build_installer.ps1, sera_ai.iss, Start_Sera_In_Browser.bat.
+- Start_Sera.bat opens the desktop window now.
+- dashboard_server.py: settings, list of microphones and voices, free port.
+  All earlier addresses work as before.
+- sera_assistant.py: microphone, voice and language from the settings. Hindi,
+  Telugu and Kannada commands are translated with Groq.
+- sera_dashboard.html: the settings button.
+- sera_launcher.py: can copy the keys from an older SERA folder.
+
+
+CALCULATOR, CHROME AND FOUR LANGUAGES
+=====================================
+Read CALCULATOR_CHROME_LANGUAGES_GUIDE.md.
+- New: sera_calculator.py, sera_chrome.py, sera_commands.py, sera_language.py,
+  test_commands.py.
+- sera_assistant.py: calculations only in Windows Calculator, all tab and page
+  commands of Chrome, answers in Telugu, Kannada and Hindi.
+- "Search for ..." uses the current tab now. "Search YouTube for ..." shows the
+  results; "play ..." plays the first video as before.
+- dashboard_server.py, sera_dashboard.html: show the language.

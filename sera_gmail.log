@@ -1,0 +1,41 @@
+2026-12-18 18:49:51,751 INFO WhatsApp: idle -> opening chat
+2026-12-18 18:49:51,752 INFO WhatsApp: opening chat -> error
+2026-12-18 18:49:51,752 ERROR WhatsApp command failed
+Traceback (most recent call last):
+  File "/tmp/sr/SERA-AI/backend/sera_whatsapp_desktop/wa_voice.py", line 194, in handle
+    self._handle(command)
+    ~~~~~~~~~~~~^^^^^^^^^
+  File "/tmp/sr/SERA-AI/backend/sera_whatsapp_desktop/wa_voice.py", line 225, in _handle
+    return function(**values)
+  File "/tmp/sr/SERA-AI/backend/sera_whatsapp_desktop/wa_voice.py", line 524, in send
+    chat = self.chat(who)
+  File "/tmp/sr/SERA-AI/backend/sera_whatsapp_desktop/wa_voice.py", line 344, in chat
+    return self.desk.open_chat(who)
+           ~~~~~~~~~~~~~~~~~~~^^^^^
+  File "/tmp/sr/SERA-AI/backend/sera_whatsapp_desktop/wa_desktop.py", line 155, in open_chat
+    screen = self.ready()
+  File "/tmp/sr/SERA-AI/backend/sera_whatsapp_desktop/wa_desktop.py", line 72, in ready
+    state = self.open()
+  File "/tmp/sr/SERA-AI/backend/sera_whatsapp_desktop/wa_desktop.py", line 56, in open
+    if not self.window.running():
+           ~~~~~~~~~~~~~~~~~~~^^
+  File "/tmp/sr/SERA-AI/backend/sera_whatsapp_desktop/wa_window.py", line 81, in running
+    return bool(self.windows())
+                ~~~~~~~~~~~~^^
+  File "/tmp/sr/SERA-AI/backend/sera_whatsapp_desktop/wa_window.py", line 61, in windows
+    import win32gui
+ModuleNotFoundError: No module named 'win32gui'
+2026-12-18 18:49:52,950 INFO email conversation: idle -> collecting recipient
+2026-12-18 18:49:52,951 INFO email conversation: collecting recipient -> collecting content
+2026-12-18 18:49:52,953 INFO email conversation: collecting content -> selecting tone
+2026-12-18 18:49:52,953 INFO email conversation: selecting tone -> generating email
+2026-12-18 18:49:52,955 INFO email conversation: generating email -> reviewing draft
+2026-12-18 18:49:52,956 INFO email conversation: reviewing draft -> waiting for confirmation
+2026-12-18 18:49:52,956 INFO answer to the send question: silent
+2026-12-18 18:49:52,956 INFO email conversation: waiting for confirmation -> reviewing draft
+2026-12-18 18:49:52,956 INFO email conversation: reviewing draft -> waiting for confirmation
+2026-12-18 18:49:52,956 INFO answer to the send question: silent
+2026-12-18 18:49:52,956 INFO email conversation: waiting for confirmation -> sending email
+2026-12-18 18:49:52,961 INFO email conversation: sending email -> verifying send
+2026-12-18 18:49:52,962 INFO sent email m6
+2026-12-18 18:49:52,962 INFO email conversation: verifying send -> completed
