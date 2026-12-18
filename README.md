@@ -25,3 +25,6 @@ models/
   (every 12 hours for intraday charts, 72 hours for daily charts).
 
 These files are large or machine-specific, so they are not uploaded to GitHub (see `.gitignore`).
+## Screenshots
+![SERA dashboard](frontend/dashboard.png)
+![SERA Markets](frontend/market.png)
