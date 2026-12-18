@@ -1,0 +1,19 @@
+# Render Blueprint: the public SERA AI website (chat + market page).
+# The desktop app needs Windows and is not part of this deployment. Secrets are entered in the Render dashboard.
+services:
+  - type: web
+    name: sera-ai
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements-web.txt
+    startCommand: cd backend && gunicorn sera_web:app --workers 1 --threads 8 --timeout 180 --bind 0.0.0.0:$PORT
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: GROQ_API_KEY
+        sync: false
+      - key: SECRET_KEY
+        generateValue: true
+      - key: SERA_CHAT_PER_DAY
+        value: "300"
