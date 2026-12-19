@@ -20,6 +20,7 @@ import os
 import re
 import secrets
 import shutil
+import sys
 import threading
 import time
 from collections import deque
@@ -40,7 +41,10 @@ except ImportError:
 
 HERE = Path(__file__).resolve().parent
 PAGES = HERE.parent / "frontend" / "web"          # index.html and login.html of the website
-ASSETS = HERE.parent / "frontend"                 # sera_logo_new.png
+# The logo and the market module are found in both repository layouts: backend/ + frontend/, or all files at the top
+ASSETS = next((p for p in (HERE.parent / "frontend", HERE.parent, HERE) if (p / "sera_logo_new.png").is_file()), HERE.parent / "frontend")
+if not (HERE / "sera_market").is_dir() and (HERE.parent / "sera_market").is_dir():
+    sys.path.insert(0, str(HERE.parent))
 VISITORS = Path(os.environ.get("SERA_VISITOR_DIR", "/tmp/sera_visitors" if os.name != "nt" else str(HERE / "sera_market_data" / "web_visitors")))
 PASSWORD = os.environ.get("SERA_WEB_PASSWORD", "")
 PER_10MIN = int(os.environ.get("SERA_CHAT_PER_10MIN", "15"))
@@ -56,12 +60,14 @@ app.config.update(SESSION_COOKIE_HTTPONLY=True, SESSION_COOKIE_SAMESITE="Lax", M
 market_error = None
 try:
     from sera_market import paper_trading as pt, risk_management as rm
+    if not (hasattr(pt, "VISITOR") and hasattr(rm, "VISITOR")):
+        raise ImportError("sera_market is an older version without website support; upload the new sera_market folder")
     from sera_market.market_dashboard import bp as market_pages
     app.register_blueprint(market_pages)
 except Exception as error:                       # the chat still works without the market part
     market_error = repr(error)[:200]
     pt = rm = None
-    print("[Web] Market page not available:", market_error)
+    print("[Web] Market page not available:", market_error, "| looked in:", [p for p in sys.path[:3]])
 
 
 # ------------------------------------------------------------------ every request
