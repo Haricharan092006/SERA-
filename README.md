@@ -35,3 +35,7 @@ These files are large or machine-specific, so they are not uploaded to GitHub (s
 | ![SERA dashboard](frontend/dashboard.png) | ![SERA Markets](frontend/market.png) |
 
 ---
+<p align="center">
+  <a href="https://sera-ai-puvz.onrender.com"><b>🌐 Live demo: sera-ai-puvz.onrender.com</b></a><br>
+  <sub>Free hosting: the first visit after a quiet period can take about a minute to load.</sub>
+</p>
